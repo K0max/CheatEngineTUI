@@ -1,0 +1,28 @@
+[package]
+name = "cheat-engine"
+version = "0.1.0"
+edition = "2021"
+description = "A TUI memory scanner and editor — Windows & Linux"
+license = "MIT"
+
+[dependencies]
+ratatui = "0.29"
+crossterm = "0.28"
+anyhow = "1"
+rayon = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Memory",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[[bin]]
+name = "cheat-engine"
+path = "src/main.rs"
